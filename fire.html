@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>불은 꺼져도, 손해는 남습니다 · 주택화재보험 5장 가이드</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="불은 꺼져도, 손해는 남습니다 · 주택화재보험 5장 가이드">
+<meta property="og:description" content="건물·이웃집 배상·임대료 손실까지 5장으로 정리했습니다. 삼성생명금융서비스 홍광선 팀장">
+<meta property="og:image" content="https://wau6225-droid.github.io/fire_cover.png">
+<meta property="og:url" content="https://wau6225-droid.github.io/fire.html">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --ivory: #f6f2ea;
+    --ink: #1f2a24;
+    --terra: #c84b24;
+    --blue: #1428a0;
+    --blue-dark: #0f1f7a;
+    --muted: #6c7068;
+    --kakao: #fee500;
+    --kakao-ink: #191919;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    background: #1c2026;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #1c2026;
+    position: relative;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    color: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .topbar .title { font-weight: 700; letter-spacing: -0.2px; opacity: 0.95; }
+  .topbar .counter {
+    background: rgba(255,255,255,0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+  .track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+  }
+  .slide img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.42);
+    background: var(--ivory);
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(20, 40, 160, 0.78);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 5;
+  }
+  .nav-btn.prev { left: 10px; }
+  .nav-btn.next { right: 10px; }
+  .nav-btn:disabled { opacity: 0.2; cursor: default; }
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 0 4px;
+    flex-shrink: 0;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.28);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .dot.active {
+    width: 24px;
+    border-radius: 999px;
+    background: #fff;
+  }
+  .hint {
+    text-align: center;
+    color: rgba(255,255,255,0.62);
+    font-size: 11px;
+    padding-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+    background: #14171c;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    letter-spacing: -0.3px;
+  }
+  .btn-call { background: var(--blue); color: #fff; }
+  .btn-call:active { background: var(--blue-dark); }
+  .btn-kakao { background: var(--kakao); color: var(--kakao-ink); }
+  /* 전화 연결 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 340px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 20px 18px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .modal .badge {
+    display: inline-block;
+    background: #e9edff;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--ink); line-height: 1.4; }
+  .modal .phone { font-size: 24px; font-weight: 900; color: var(--blue); margin: 10px 0 6px; letter-spacing: 0.4px; }
+  .modal p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+  .modal-btns { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+  .modal-btns button, .modal-btns a {
+    border: none;
+    border-radius: 11px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .m-cancel { background: #eff1f4; color: #3c4149; }
+  .m-go { background: var(--blue); color: #fff; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="title">주택화재보험 · 5장 가이드</div>
+    <div class="counter" id="counter">1 / 5</div>
+  </div>
+
+  <div class="viewport">
+    <button class="nav-btn prev" id="prevBtn" aria-label="이전 카드">‹</button>
+    <div class="track" id="track">
+      <div class="slide"><img src="fire_01.png" alt="주택화재보험 카드뉴스 1장 표지"></div>
+      <div class="slide"><img src="fire_02.png" alt="주택화재보험 카드뉴스 2장 주택 건물 담보"></div>
+      <div class="slide"><img src="fire_03.png" alt="주택화재보험 카드뉴스 3장 이웃집 배상책임"></div>
+      <div class="slide"><img src="fire_04.png" alt="주택화재보험 카드뉴스 4장 임대인 누수 손실"></div>
+      <div class="slide"><img src="fire_05.png" alt="주택화재보험 카드뉴스 5장 보험료와 상담"></div>
+    </div>
+    <button class="nav-btn next" id="nextBtn" aria-label="다음 카드">›</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="hint">← 좌우로 밀어 5장을 넘겨 보세요 →</div>
+
+  <div class="actions">
+    <button class="btn btn-call" id="callBtn">📞 전화 문의하기</button>
+    <button class="btn btn-kakao" id="kakaoShareBtn">💬 카톡 카드 보내기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="badge">삼성생명금융서비스</div>
+    <h3>홍광선 팀장에게<br>전화 연결해 드립니다</h3>
+    <div class="phone">010-9162-1802</div>
+    <p>보장분석 · 재무설계 · 상속증여 · 절세전략</p>
+    <div class="modal-btns">
+      <button class="m-cancel" id="cancelCall">닫기</button>
+      <a class="m-go" href="tel:01091621802">전화 걸기</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SITE_URL = 'https://wau6225-droid.github.io/fire.html';
+  var COVER_URL = 'https://wau6225-droid.github.io/fire_cover.png';
+  var TOTAL = 5;
+
+  var track = document.getElementById('track');
+  var counter = document.getElementById('counter');
+  var dotsEl = document.getElementById('dots');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dots = [];
+  var current = 0;
+
+  for (var i = 0; i < TOTAL; i++) {
+    var b = document.createElement('button');
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', (i + 1) + '번째 카드');
+    (function (idx) {
+      b.addEventListener('click', function () { goTo(idx); });
+    })(i);
+    dotsEl.appendChild(b);
+    dots.push(b);
+  }
+
+  function updateUI(idx) {
+    current = Math.max(0, Math.min(TOTAL - 1, idx));
+    counter.textContent = (current + 1) + ' / ' + TOTAL;
+    for (var j = 0; j < dots.length; j++) {
+      dots[j].classList.toggle('active', j === current);
+    }
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === TOTAL - 1;
+  }
+
+  function goTo(idx) {
+    var clamped = Math.max(0, Math.min(TOTAL - 1, idx));
+    track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+  }
+
+  var timer;
+  track.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var idx = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      updateUI(idx);
+    }, 40);
+  }, { passive: true });
+
+  prevBtn.addEventListener('click', function () { goTo(current - 1); });
+  nextBtn.addEventListener('click', function () { goTo(current + 1); });
+  updateUI(0);
+
+  // 전화 문의 모달
+  var modal = document.getElementById('callModal');
+  document.getElementById('callBtn').addEventListener('click', function () {
+    modal.classList.add('open');
+  });
+  document.getElementById('cancelCall').addEventListener('click', function () {
+    modal.classList.remove('open');
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  // 카카오 공유
+  if (window.Kakao && !Kakao.isInitialized()) {
+    Kakao.init('5072cabd5a3cbf3123801434db970b09');
+  }
+  document.getElementById('kakaoShareBtn').addEventListener('click', function () {
+    if (!window.Kakao || !Kakao.isInitialized()) {
+      alert('카카오 공유 SDK를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+      return;
+    }
+    Kakao.Share.sendDefault({
+      objectType: 'feed',
+      content: {
+        title: '불은 꺼져도, 손해는 남습니다 · 주택화재보험 5장',
+        description: '건물·이웃집 배상·임대료 손실까지 5장으로 정리했습니다. 홍광선 팀장',
+        imageUrl: COVER_URL,
+        imageWidth: 1200,
+        imageHeight: 675,
+        link: {
+          mobileWebUrl: SITE_URL,
+          webUrl: SITE_URL
+        }
+      },
+      buttons: [
+        {
+          title: '카드뉴스 열기',
+          link: {
+            mobileWebUrl: SITE_URL,
+            webUrl: SITE_URL
+          }
+        }
+      ]
+    });
+  });
+})();
+</script>
+</body>
+</html>
