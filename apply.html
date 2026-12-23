@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#1428A0">
+<title>상담 신청 | 홍광선 팀장</title>
+
+<!-- 카카오톡·SNS 미리보기 메타태그 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="간편 상담 신청 | 홍광선 팀장">
+<meta property="og:description" content="보장분석 · 보험상담 · 재무컨설팅 · 화재보험 간편 접수 (문자 바로 연결)">
+<meta property="og:image" content="https://wau6225-droid.github.io/apply_cover.png">
+<meta property="og:url" content="https://wau6225-droid.github.io/apply.html">
+
+<!-- 카카오 공유 SDK (기존 등록 앱 키 동일 사용) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+
+<style>
+  :root {
+    --blue: #1428A0;
+    --blue-dark: #0e1c72;
+    --blue-soft: #eef2ff;
+    --ink: #191f28;
+    --muted: #6b7684;
+    --line: #e5e8eb;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --kakao: #fee500;
+    --accent: #f59e0b;
+    --danger: #d93025;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* 상단 배너 */
+  .hero {
+    background: linear-gradient(155deg, #1428A0 0%, #0d1a66 100%);
+    color: #fff;
+    padding: 28px 20px 30px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    box-shadow: 0 10px 26px rgba(20, 40, 160, 0.18);
+  }
+  .hero-inner { max-width: 520px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 14.5px;
+    color: #dbe4ff;
+    line-height: 1.55;
+  }
+
+  /* 본문 카드 */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px 18px;
+    margin-top: -14px;
+    box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+  }
+  .section-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 14px;
+    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+  }
+
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .req { color: var(--danger); margin-left: 2px; }
+  .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: -4px 0 8px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fafbfc;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: inherit;
+  }
+  input:focus, textarea:focus {
+    border-color: var(--blue);
+    background: #fff;
+  }
+  textarea {
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  /* 선택 칩 */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 96px;
+    min-height: 46px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafbfc;
+    color: #333d4b;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .chip.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(20, 40, 160, 0.22);
+  }
+  .chip-time {
+    flex: 1 1 calc(50% - 4px);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .err {
+    display: none;
+    color: var(--danger);
+    font-size: 12.5px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .err.show { display: block; }
+
+  /* 안내 박스 */
+  .privacy-note {
+    background: var(--blue-soft);
+    color: #24367a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-top: 18px;
+  }
+
+  /* 버튼 */
+  .btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 16px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    transition: transform 0.08s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    margin-top: 16px;
+    box-shadow: 0 6px 16px rgba(20, 40, 160, 0.22);
+  }
+  .btn-sub {
+    background: #eef1f5;
+    color: #333d4b;
+    font-size: 14.5px;
+    padding: 13px 14px;
+    margin-top: 10px;
+  }
+  .btn-kakao {
+    background: var(--kakao);
+    color: #191919;
+    margin-top: 10px;
+  }
+
+  /* 완료/미리보기 패널 */
+  .preview-box {
+    display: none;
+    background: #f8fafd;
+    border: 1.5px solid #cfd9f5;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .preview-box.open { display: block; }
+  .preview-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 0 0 8px;
+  }
+  .preview-text {
+    white-space: pre-wrap;
+    font-size: 13.5px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    color: var(--ink);
+    margin: 0 0 12px;
+    line-height: 1.55;
+  }
+
+  /* 하단 프로필 */
+  .profile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .profile-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0;
+  }
+  .profile-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 3px 0 0;
+  }
+  .call-pill {
+    flex-shrink: 0;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(25, 31, 40, 0.92);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 전화 확인 모달 */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 340px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px 20px 18px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--ink); }
+  .modal .num { font-size: 22px; font-weight: 800; color: var(--blue); margin: 6px 0 10px; letter-spacing: 0.5px; }
+  .modal p { margin: 0 0 18px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .modal-actions { display: flex; gap: 8px; }
+  .modal-actions .btn { margin-top: 0; padding: 13px; font-size: 15px; }
+  .btn-cancel { background: #eef1f5; color: #333d4b; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge" id="pageBadge">간편 상담 신청</span>
+    <h1 id="pageTitle">무료 보장분석 · 맞춤 상담 신청</h1>
+    <p id="pageSub">아래 항목만 간단히 남겨주시면 확인 후 직접 연락드리겠습니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="상담 신청 양식">
+    <form id="applyForm" novalidate>
+      <div class="field">
+        <label class="lbl" for="userName">이름 <span class="req">*</span></label>
+        <input type="text" id="userName" name="userName" placeholder="예: 홍길동" maxlength="30" autocomplete="name">
+        <div class="err" id="errName">이름을 입력해 주세요.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="userPhone">연락처 <span class="req">*</span></label>
+        <input type="tel" id="userPhone" name="userPhone" placeholder="010-0000-0000" maxlength="13" inputmode="tel" autocomplete="tel">
+        <div class="err" id="errPhone">올바른 연락처를 입력해 주세요.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">관심 분야 <span class="req">*</span></label>
+        <p class="hint">여러 개 선택하실 수 있습니다.</p>
+        <div class="chips" id="topicChips" role="group" aria-label="관심 분야 선택">
+          <button type="button" class="chip" data-value="보장분석">보장분석</button>
+          <button type="button" class="chip" data-value="보험상담">보험상담</button>
+          <button type="button" class="chip" data-value="재무컨설팅">재무컨설팅</button>
+          <button type="button" class="chip" data-value="화재보험">화재보험</button>
+        </div>
+        <div class="err" id="errTopic">관심 분야를 1개 이상 선택해 주세요.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">희망 상담시간</label>
+        <div class="chips" id="timeChips" role="group" aria-label="희망 상담시간 선택">
+          <button type="button" class="chip chip-time" data-value="오전 (09~12시)">오전 (09~12시)</button>
+          <button type="button" class="chip chip-time" data-value="오후 (13~18시)">오후 (13~18시)</button>
+          <button type="button" class="chip chip-time" data-value="저녁 (18시 이후)">저녁 (18시 이후)</button>
+          <button type="button" class="chip chip-time active" data-value="언제든 편할 때">언제든 편할 때</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="userMemo">상담 메모 (선택)</label>
+        <textarea id="userMemo" name="userMemo" placeholder="궁금하신 내용이나 상담받고 싶은 부분을 편하게 적어주세요."></textarea>
+      </div>
+
+      <div class="privacy-note">
+        입력하신 내용은 외부 서버에 저장되지 않으며, <strong>문자 앱</strong>을 통해 담당자인 <strong>홍광선 팀장(010-9162-1802)</strong>에게 직접 전송됩니다.
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">📩 문자로 상담 신청 보내기</button>
+    </form>
+
+    <!-- 미리보기 / 복사 fallback -->
+    <div class="preview-box" id="previewBox">
+      <p class="preview-title">✅ 아래 내용으로 문자 화면이 열렸어요!</p>
+      <p class="preview-text" id="previewText"></p>
+      <p class="hint" style="margin:0 0 10px;">문자 화면이 자동으로 열리지 않으면 <strong>전송 버튼</strong>을 누르시거나, 아래 버튼으로 복사해 문자로 보내주세요.</p>
+      <a class="btn btn-primary" id="smsDirectLink" href="#" style="margin-top:0;">문자 앱 다시 열기</a>
+      <button type="button" class="btn btn-sub" id="copyBtn">📋 신청 내용 복사하기</button>
+    </div>
+  </section>
+
+  <!-- 하단 담당자 카드 + 카톡 공유 -->
+  <section class="section-card">
+    <div class="profile-row">
+      <div>
+        <p class="profile-name">홍광선 팀장</p>
+        <p class="profile-sub">보장분석 · 재무설계 · 상속증여 · 절세전략</p>
+      </div>
+      <button type="button" class="call-pill" id="callBtn">📞 전화문의</button>
+    </div>
+    <button type="button" class="btn btn-kakao" id="kakaoShareBtn">💬 카톡 카드 보내기</button>
+  </section>
+</main>
+
+<!-- 전화 연결 확인 모달 -->
+<div class="modal-bg" id="callModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>전화 연결 안내</h3>
+    <div class="num">010-9162-1802</div>
+    <p>삼성생명금융서비스 홍광선 팀장에게<br>전화를 연결해 드립니다.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-cancel" id="callCancelBtn">닫기</button>
+      <a class="btn btn-primary" href="tel:01091621802">전화 걸기</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">복사되었습니다.</div>
+
+<script>
+(function () {
+  var PHONE = '01091621802';
+  var SITE_URL = 'https://wau6225-droid.github.io/apply.html';
+  var COVER_URL = 'https://wau6225-droid.github.io/apply_cover.png';
+  var KAKAO_JS_KEY = '5072cabd5a3cbf3123801434db970b09';
+
+  // 이벤트별 재사용: 주소 뒤에 ?t=제목&s=부제&b=뱃지 붙이면 즉시 문구 변경 가능
+  var params = new URLSearchParams(window.location.search);
+  var customTitle = params.get('t');
+  var customSub = params.get('s');
+  var customBadge = params.get('b');
+  if (customTitle) {
+    document.getElementById('pageTitle').textContent = customTitle;
+    document.title = customTitle + ' | 홍광선 팀장';
+  }
+  if (customSub) {
+    document.getElementById('pageSub').textContent = customSub;
+  }
+  if (customBadge) {
+    document.getElementById('pageBadge').textContent = customBadge;
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  // 연락처 자동 하이픈
+  var phoneInput = document.getElementById('userPhone');
+  phoneInput.addEventListener('input', function () {
+    var v = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length <= 3) phoneInput.value = v;
+    else if (v.length <= 7) phoneInput.value = v.slice(0, 3) + '-' + v.slice(3);
+    else phoneInput.value = v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7);
+  });
+
+  // 관심 분야 (다중 선택)
+  var topicButtons = document.querySelectorAll('#topicChips .chip');
+  for (var i = 0; i < topicButtons.length; i++) {
+    topicButtons[i].addEventListener('click', function () {
+      this.classList.toggle('active');
+      document.getElementById('errTopic').classList.remove('show');
+    });
+  }
+
+  // 희망 상담시간 (단일 선택)
+  var timeButtons = document.querySelectorAll('#timeChips .chip');
+  for (var j = 0; j < timeButtons.length; j++) {
+    timeButtons[j].addEventListener('click', function () {
+      for (var k = 0; k < timeButtons.length; k++) timeButtons[k].classList.remove('active');
+      this.classList.add('active');
+    });
+  }
+
+  function getSelectedTopics() {
+    var out = [];
+    for (var i = 0; i < topicButtons.length; i++) {
+      if (topicButtons[i].classList.contains('active')) {
+        out.push(topicButtons[i].getAttribute('data-value'));
+      }
+    }
+    return out;
+  }
+
+  function getSelectedTime() {
+    for (var i = 0; i < timeButtons.length; i++) {
+      if (timeButtons[i].classList.contains('active')) {
+        return timeButtons[i].getAttribute('data-value');
+      }
+    }
+    return '언제든 편할 때';
+  }
+
+  function buildSmsUrl(bodyText) {
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    var sep = isIOS ? '&' : '?';
+    return 'sms:' + PHONE + sep + 'body=' + encodeURIComponent(bodyText);
+  }
+
+  var lastMessage = '';
+
+  document.getElementById('applyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var name = document.getElementById('userName').value.trim();
+    var phone = phoneInput.value.trim();
+    var topics = getSelectedTopics();
+    var time = getSelectedTime();
+    var memo = document.getElementById('userMemo').value.trim();
+    var eventTitle = document.getElementById('pageTitle').textContent.trim();
+
+    var ok = true;
+    if (!name) {
+      document.getElementById('errName').classList.add('show');
+      ok = false;
+    } else {
+      document.getElementById('errName').classList.remove('show');
+    }
+
+    var digits = phone.replace(/\D/g, '');
+    if (digits.length < 9) {
+      document.getElementById('errPhone').classList.add('show');
+      ok = false;
+    } else {
+      document.getElementById('errPhone').classList.remove('show');
+    }
+
+    if (topics.length === 0) {
+      document.getElementById('errTopic').classList.add('show');
+      ok = false;
+    } else {
+      document.getElementById('errTopic').classList.remove('show');
+    }
+
+    if (!ok) {
+      showToast('필수 항목을 확인해 주세요.');
+      return;
+    }
+
+    var lines = [
+      '[' + eventTitle + ']',
+      '이름: ' + name,
+      '연락처: ' + phone,
+      '관심분야: ' + topics.join(', '),
+      '희망시간: ' + time
+    ];
+    if (memo) lines.push('메모: ' + memo);
+
+    lastMessage = lines.join('\n');
+    var smsUrl = buildSmsUrl(lastMessage);
+
+    document.getElementById('previewText').textContent = lastMessage;
+    document.getElementById('smsDirectLink').setAttribute('href', smsUrl);
+    document.getElementById('previewBox').classList.add('open');
+    document.getElementById('previewBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    window.location.href = smsUrl;
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    if (!lastMessage) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastMessage).then(function () {
+        showToast('신청 내용을 복사했어요!');
+      }, function () {
+        fallbackCopy(lastMessage);
+      });
+    } else {
+      fallbackCopy(lastMessage);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('신청 내용을 복사했어요!'); }
+    catch (err) { showToast('길게 눌러 직접 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+
+  // 전화 연결 모달
+  var callModal = document.getElementById('callModal');
+  document.getElementById('callBtn').addEventListener('click', function () {
+    callModal.classList.add('open');
+  });
+  document.getElementById('callCancelBtn').addEventListener('click', function () {
+    callModal.classList.remove('open');
+  });
+  callModal.addEventListener('click', function (e) {
+    if (e.target === callModal) callModal.classList.remove('open');
+  });
+
+  // 카카오 공유
+  document.getElementById('kakaoShareBtn').addEventListener('click', function () {
+    if (!window.Kakao) {
+      showToast('카카오 SDK를 불러오는 중입니다.');
+      return;
+    }
+    if (!Kakao.isInitialized()) {
+      Kakao.init(KAKAO_JS_KEY);
+    }
+    var shareUrl = window.location.href.indexOf('wau6225-droid.github.io') !== -1
+      ? window.location.href.split('#')[0]
+      : SITE_URL;
+    var shareTitle = document.getElementById('pageTitle').textContent.trim();
+    var shareDesc = '보장분석 · 보험상담 · 재무컨설팅 · 화재보험 간편 신청 (홍광선 팀장)';
+
+    Kakao.Share.sendDefault({
+      objectType: 'feed',
+      content: {
+        title: shareTitle,
+        description: shareDesc,
+        imageUrl: COVER_URL,
+        link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
+      },
+      buttons: [
+        {
+          title: '상담 신청하기',
+          link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
+        }
+      ]
+    });
+  });
+})();
+</script>
+</body>
+</html>
