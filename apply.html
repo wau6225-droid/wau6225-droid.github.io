@@ -119,6 +119,7 @@
 
   input[type="text"],
   input[type="tel"],
+  input[type="date"],
   textarea {
     width: 100%;
     border: 1.5px solid var(--line);
@@ -130,6 +131,35 @@
     outline: none;
     transition: border-color 0.15s, background 0.15s;
     font-family: inherit;
+    min-height: 48px;
+  }
+  .date-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .date-row input[type="date"] {
+    flex: 1;
+    min-width: 0;
+  }
+  .date-any-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fafbfc;
+    color: #333d4b;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .date-any-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
   }
   input:focus, textarea:focus {
     border-color: var(--blue);
@@ -379,6 +409,14 @@
       </div>
 
       <div class="field">
+        <label class="lbl" for="consultDate">희망 상담날짜</label>
+        <div class="date-row">
+          <input type="date" id="consultDate" name="consultDate" aria-label="희망 상담날짜">
+          <button type="button" class="date-any-btn active" id="dateAnyBtn">추후 협의</button>
+        </div>
+      </div>
+
+      <div class="field">
         <label class="lbl">희망 상담시간</label>
         <div class="chips" id="timeChips" role="group" aria-label="희망 상담시간 선택">
           <button type="button" class="chip chip-time" data-value="오전 (09~12시)">오전 (09~12시)</button>
@@ -486,6 +524,35 @@
     });
   }
 
+  // 희망 상담날짜 (오늘 이후 선택 가능, 미선택 시 '추후 협의')
+  var dateInput = document.getElementById('consultDate');
+  var dateAnyBtn = document.getElementById('dateAnyBtn');
+  var todayObj = new Date();
+  var yyyy = todayObj.getFullYear();
+  var mm = String(todayObj.getMonth() + 1).padStart(2, '0');
+  var dd = String(todayObj.getDate()).padStart(2, '0');
+  dateInput.setAttribute('min', yyyy + '-' + mm + '-' + dd);
+
+  dateInput.addEventListener('change', function () {
+    if (dateInput.value) {
+      dateAnyBtn.classList.remove('active');
+    } else {
+      dateAnyBtn.classList.add('active');
+    }
+  });
+  dateAnyBtn.addEventListener('click', function () {
+    dateInput.value = '';
+    dateAnyBtn.classList.add('active');
+  });
+
+  function getSelectedDateLabel() {
+    if (!dateInput.value) return '추후 협의';
+    var parts = dateInput.value.split('-');
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var week = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return dateInput.value + ' (' + week + ')';
+  }
+
   // 희망 상담시간 (단일 선택)
   var timeButtons = document.querySelectorAll('#timeChips .chip');
   for (var j = 0; j < timeButtons.length; j++) {
@@ -528,6 +595,7 @@
     var name = document.getElementById('userName').value.trim();
     var phone = phoneInput.value.trim();
     var topics = getSelectedTopics();
+    var dateLabel = getSelectedDateLabel();
     var time = getSelectedTime();
     var memo = document.getElementById('userMemo').value.trim();
     var eventTitle = document.getElementById('pageTitle').textContent.trim();
@@ -565,6 +633,7 @@
       '이름: ' + name,
       '연락처: ' + phone,
       '관심분야: ' + topics.join(', '),
+      '희망날짜: ' + dateLabel,
       '희망시간: ' + time
     ];
     if (memo) lines.push('메모: ' + memo);
